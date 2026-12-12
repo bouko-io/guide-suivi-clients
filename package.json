@@ -1,0 +1,13 @@
+{
+  "name": "guide-suivi-clients",
+  "private": true,
+  "type": "module",
+  "description": "Savoir qui relancer aujourd'hui, et préparer le message.",
+  "scripts": {
+    "serveur": "node outils/serveur.mjs",
+    "verifier": "node outils/verifier.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

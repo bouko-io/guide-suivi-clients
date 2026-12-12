@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Santé de l'application</title>
+<link rel="stylesheet" href="/styles.css">
+<main class="page etroite">
+  <h1>Santé de l'application</h1>
+  <p class="aide">Ce qui est branché, ce qui manque, et quoi faire.</p>
+  <ul class="liste" id="points" aria-live="polite"><li>Vérification…</li></ul>
+  <p><button class="btn btn-plein" id="copier" disabled>Copier pour Claude</button> <button class="btn" id="relancer">Vérifier encore</button></p>
+</main>
+<script type="module">
+  import { texteSur as h } from "/lib/memoire.js";
+  const ul = document.querySelector("#points"), copier = document.querySelector("#copier"), MOT = { ok: "Bon", attente: "À venir", erreur: "À réparer" };
+  let texte = "";
+  async function verifier() {
+    copier.disabled = true; ul.innerHTML = "<li>Vérification…</li>";
+    try {
+      const r = await fetch("/api/sante"); if (!r.ok) throw new Error("erreur " + r.status); const d = await r.json();
+      ul.innerHTML = d.points.map((p) => `<li><span class="etat ${h(p.etat)}">${MOT[p.etat]}</span><div><strong>${h(p.quoi)}</strong><p>${h(p.detail)}${p.faire ? "<br><b>À faire :</b> " + h(p.faire) : ""}</p></div></li>`).join("");
+      texte = "Page Santé de mon application :\n" + d.points.map((p) => `- ${p.quoi} : ${MOT[p.etat]}. ${p.detail} ${p.faire}`.trim()).join("\n");
+    } catch (e) { ul.innerHTML = `<li>La page Santé ne répond pas : ${h(e.message)}</li>`; texte = "La page Santé ne répond pas : " + e.message; }
+    copier.disabled = false;
+  }
+  copier.onclick = async () => { await navigator.clipboard.writeText(texte); copier.textContent = "Copié : collez-le dans Claude Code"; setTimeout(() => { copier.textContent = "Copier pour Claude"; }, 3000); };
+  document.querySelector("#relancer").onclick = verifier; verifier();
+</script>

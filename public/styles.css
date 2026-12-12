@@ -1,0 +1,27 @@
+/* La base du style. Les couleurs et les polices se changent ici, une seule fois. */
+:root {
+  --fond: #fbfaf7; --carte: #ffffff; --encre: #1f2328; --encre-douce: #5d6570; --trait: #dfe1e5;
+  --marque: #23505c; --sur-marque: #ffffff; --bon: #2f6b3c; --attention: #8a5a00; --erreur: #a3261d;
+  --titre: Georgia, "Times New Roman", serif; --texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --rayon: 10px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.55 var(--texte); }
+h1, h2, h3 { font-family: var(--titre); line-height: 1.2; text-wrap: balance; margin: 0 0 .5em; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); } h2 { font-size: 1.35rem; } h3 { font-size: 1.08rem; }
+p { margin: 0 0 1em; } a { color: var(--marque); }
+.page { max-width: 1080px; margin: 0 auto; padding: clamp(20px, 5vw, 48px); } .etroite { max-width: 660px; }
+.aide { color: var(--encre-douce); font-size: .93rem; }
+.carte { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 18px 20px; }
+.btn { font: inherit; width: auto; font-weight: 600; min-height: 44px; padding: 9px 16px; border-radius: var(--rayon); border: 1px solid var(--trait); background: var(--carte); color: var(--encre); cursor: pointer; }
+.btn-plein { background: var(--marque); border-color: var(--marque); color: var(--sur-marque); } .btn:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--marque); outline-offset: 2px; }
+.champ { display: block; margin: 0 0 14px; } .champ span { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+input, select, textarea { font: inherit; width: 100%; max-width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #8b929c; border-radius: 8px; background: #fff; color: var(--encre); }
+.liste { list-style: none; margin: 0 0 24px; padding: 0; } .liste > li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--trait); } .liste p { margin: 2px 0 0; } .liste > li > * { min-width: 0; }
+/* Une ligne avec des boutons : <li class="ligne"><div>le texte</div><div class="actions">les boutons</div></li>. Sur téléphone, les boutons passent dessous. */
+.liste > .ligne { flex-wrap: wrap; justify-content: space-between; } .ligne > :first-child { flex: 1 1 260px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .actions select { width: auto; }
+.etat { flex: none; min-width: 84px; text-align: center; font-size: .82rem; font-weight: 700; border: 1.5px solid currentColor; border-radius: 6px; padding: 2px 8px; }
+.ok { color: var(--bon); } .attente { color: var(--attention); } .erreur { color: var(--erreur); }
+.connexion { position: fixed; inset: 0; z-index: 50; background: var(--fond); display: grid; place-items: center; padding: 20px; overflow: auto; }
+.connexion-boite { width: min(400px, 100%); background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 26px; } .connexion-boite .btn { width: 100%; }

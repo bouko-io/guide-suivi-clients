@@ -1,0 +1,9 @@
+.env*
+!.env.example
+node_modules/
+.vercel/
+.DS_Store
+# Vraies données : jamais sur GitHub
+*.csv
+*.xlsx
+*.pdf
